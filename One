@@ -1,0 +1,208 @@
+package assignment;
+
+
+import java.time.Duration;
+import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.concurrent.TimeUnit;
+
+import org.openqa.selenium.Alert;
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Test;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+public class Assignment1 {
+	WebDriver driver;
+	
+	
+@Test
+public void ClickClassifiedCheckBox() throws InterruptedException {
+	WebDriverWait wait = new WebDriverWait(driver, 20);
+	JavascriptExecutor js = (JavascriptExecutor) driver;
+
+    driver.get("https://demoqa.com/checkbox");
+    driver.manage().window().maximize();
+
+    // 1. Expand 'Home' only if 'Documents' is not visible
+    try {
+        driver.findElement(By.xpath("//span[text()='Documents']"));
+        System.out.println("📂 'Documents' already visible, skipping Home click.");
+    } catch (NoSuchElementException e) {
+        WebElement homeToggle = wait.until(ExpectedConditions.elementToBeClickable(
+            By.xpath("//span[text()='Home']/ancestor::li//button[@title='Toggle']")));
+        js.executeScript("arguments[0].click();", homeToggle);
+        System.out.println("✅ Clicked on 'Home' to expand.");
+    }
+
+    // 2. Wait for 'Documents' to appear
+    wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//span[text()='Documents']")));
+
+    // 3. Expand 'Documents'
+    WebElement documentsToggle = wait.until(ExpectedConditions.elementToBeClickable(
+        By.xpath("//span[text()='Documents']/ancestor::li//button[@title='Toggle']")));
+    js.executeScript("arguments[0].click();", documentsToggle);
+
+    // 4. Expand 'Office'
+    WebElement officeToggle = wait.until(ExpectedConditions.elementToBeClickable(
+        By.xpath("//span[text()='Office']/ancestor::li//button[@title='Toggle']")));
+    js.executeScript("arguments[0].click();", officeToggle);
+
+    // 5. Click 'Classified' checkbox
+    WebElement classifiedCheckbox = wait.until(ExpectedConditions.elementToBeClickable(
+        By.xpath("//span[text()='Classified']/preceding-sibling::span[@class='rct-checkbox']")));
+    js.executeScript("arguments[0].click();", classifiedCheckbox);
+
+    // 6. Scroll up after clicking checkbox
+    js.executeScript("window.scrollBy(0, -400);");
+
+    System.out.println("✅ 'Classified' checkbox clicked and scrolled up successfully.");
+
+    Thread.sleep(2000);
+
+}
+	
+
+// @Test
+// public void WebTab() throws InterruptedException {
+//	 driver.get("https://demoqa.com/webtables");
+//     driver.manage().window().maximize();
+//
+//     // Click "Add" button
+//     driver.findElement(By.id("addNewRecordButton")).click();
+//
+//     // Fill the form
+//     driver.findElement(By.id("firstName")).sendKeys("Mobashshir");
+//     driver.findElement(By.id("lastName")).sendKeys("Alam");
+//     driver.findElement(By.id("userEmail")).sendKeys("mobashshir.alam@example.com");
+//     driver.findElement(By.id("age")).sendKeys("30");
+//     driver.findElement(By.id("salary")).sendKeys("90000");
+//     driver.findElement(By.id("department")).sendKeys("DevOps");
+//
+//     // Submit the form
+//
+//     WebElement submitButton = driver.findElement(By.id("submit"));
+//     JavascriptExecutor js = (JavascriptExecutor) driver;
+//     js.executeScript("arguments[0].click();", submitButton);
+//     
+//     Thread.sleep(5000);
+//
+//     // Wait briefly
+//     try { Thread.sleep(2000); } catch (InterruptedException e) { e.printStackTrace(); }
+//
+//     // Delete the newly added row (assuming it's the last one)
+//     List<WebElement> deleteButtons = driver.findElements(By.xpath("//span[@title='Delete']"));
+//     deleteButtons.get(deleteButtons.size() - 1).click();
+//
+//     // Extract and print all rows
+//     List<WebElement> rows = driver.findElements(By.cssSelector(".rt-tr-group"));
+//     for (WebElement row : rows) {
+//         System.out.println(row.getText());
+//     }
+// }
+
+	
+	
+//@Test
+//     public void DynamicProperty() {
+//
+//	WebDriverWait wait = new WebDriverWait(driver, 10);
+//        driver.get("https://demoqa.com/dynamic-properties");
+//        driver.manage().window().maximize();
+//
+//        // 1. Wait for "Will enable 5 seconds" button to be clickable
+//        WebElement enableButton = wait.until(ExpectedConditions.elementToBeClickable(By.id("enableAfter")));
+//        System.out.println("✅ 'Enable After 5 Seconds' button is now clickable.");
+//
+//        // 2. Check color change of "Color Change" button
+//        WebElement colorButton = driver.findElement(By.id("colorChange"));
+//        String initialColor = colorButton.getCssValue("color");
+//        System.out.println("Initial color: " + initialColor);
+//
+//        try { Thread.sleep(6000); } catch (InterruptedException e) { e.printStackTrace(); }
+//
+//        String changedColor = colorButton.getCssValue("color");
+//        System.out.println("Changed color: " + changedColor);
+//
+//        if (!initialColor.equals(changedColor)) {
+//            System.out.println("✅ Color has changed.");
+//        } else {
+//            System.out.println("❌ Color did not change.");
+//        }
+//
+//        // 3. Wait for "Visible After 5 Seconds" button to appear
+//        WebElement visibleButton = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("visibleAfter")));
+//        System.out.println("✅ 'Visible After 5 Seconds' button is now visible.");
+//
+//     }
+//
+// 
+	
+//	@Test
+//public void uploadAFile() {
+//		driver.get("https://demoqa.com/upload-download");
+//        driver.manage().window().maximize();
+//
+//        // Locate the file upload input
+//        WebElement uploadInput = driver.findElement(By.id("uploadFile"));
+//
+//        // Provide the full path of the file to upload
+//        String filePath = "C:\\Users\\mobashshir.alam\\Documents\\sample.txt"; // Change this to your actual file path
+//        uploadInput.sendKeys(filePath);
+//
+//        // Optional: Verify uploaded file name
+//        WebElement uploadedFilePath = driver.findElement(By.id("uploadedFilePath"));
+//        System.out.println("Uploaded File: " + uploadedFilePath.getText());
+//}
+
+	
+//@Test
+//public void datePicker() {
+//	driver.get("https://demoqa.com/date-picker");
+//    driver.manage().window().maximize();
+//
+//    // Locate the date input field and click it
+//    WebElement dateInput = driver.findElement(By.id("datePickerMonthYearInput"));
+//    dateInput.click();
+//
+//    // Select month
+//    WebElement monthDropdown = driver.findElement(By.className("react-datepicker__month-select"));
+//    monthDropdown.sendKeys("August");
+//
+//    // Select year
+//    WebElement yearDropdown = driver.findElement(By.className("react-datepicker__year-select"));
+//    yearDropdown.sendKeys("2025");
+//
+//    // Select day (15)
+//    WebElement day = driver.findElement(By.xpath("//div[@class='react-datepicker__day react-datepicker__day--015']"));
+//    day.click();
+//
+//    // Optional: Print selected date
+//    System.out.println("Selected Date: " + dateInput.getAttribute("value"));
+//}
+
+ @BeforeClass
+ public void beforeClass() {
+	  
+
+	 System.setProperty("webdriver.edge.driver", "C:\\Users\\mobashshir.alam\\Documents\\edgedriver_win64\\msedgedriver.exe");
+	 driver=new EdgeDriver();
+	 driver.manage().window().maximize();
+	 driver.manage().timeouts().implicitlyWait(1500,TimeUnit.MILLISECONDS);
+ }
+
+ @AfterClass
+ public void afterClass() {
+	 driver.close();
+ }
+
+}
